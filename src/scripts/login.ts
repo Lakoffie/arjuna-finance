@@ -31,8 +31,8 @@
       );
 
       window.location.href = "/dashboard";
-    } catch {
-      showMessage("Email atau password tidak sesuai.");
+    } catch (error) {
+      console.error("Firebase login error:", error); showMessage("Login gagal: " + ((error as any)?.code || "unknown"));
       loginBtn.disabled = false;
     }
   });
@@ -45,7 +45,7 @@
       const provider = new GoogleAuthProvider();
       await signInWithPopup(auth, provider);
       window.location.href = "/dashboard";
-    } catch {
+    } catch (error) {
       showMessage("Login Google gagal. Silakan coba kembali.");
       googleBtn.disabled = false;
     }

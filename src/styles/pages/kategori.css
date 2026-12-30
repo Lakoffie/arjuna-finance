@@ -1,0 +1,425 @@
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eee8dc;
+      color: #30271f;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .container {
+      width: min(760px, 92%);
+      margin: 0 auto;
+      padding: 35px 0 60px;
+    }
+
+    .back {
+      color: #76543b;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    header {
+      margin: 35px 0 28px;
+    }
+
+    .eyebrow {
+      color: #98704c;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(28px, 6vw, 38px);
+    }
+
+    .subtitle {
+      color: #796f64;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: #fffdf9;
+      border: 1px solid #e6ded1;
+      border-radius: 13px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 17px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #d9cdbd;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 16px;
+      background: #795438;
+      color: white;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #message {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    .list-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-heading h2 {
+      margin-bottom: 14px;
+    }
+
+    #categoryCount {
+      color: #81766a;
+      font-size: 12px;
+    }
+
+
+/* DAFTAR KATEGORI */
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #eee7dd;
+}
+
+.category-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.category-info strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.status-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-active {
+  color: #47734b;
+  background: #e5f0e3;
+}
+
+.status-inactive {
+  color: #77716a;
+  background: #eeeae4;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 8px;
+  background: #eee7dd;
+  color: #594735;
+  font-size: 21px;
+}
+
+.toggle-button {
+  min-width: 110px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.deactivate-button {
+  background: #f5e9e4;
+  color: #a25342;
+}
+
+.activate-button {
+  background: #e5f0e3;
+  color: #47734b;
+}
+
+@media (max-width: 480px) {
+  .category-item {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .actions {
+    gap: 5px;
+  }
+
+  .toggle-button {
+    min-width: 95px;
+    padding: 9px 7px;
+  }
+}
+
+
+.edit-dialog {
+  width: min(420px, 90%);
+  border: 1px solid #e6ded1;
+  border-radius: 16px;
+  padding: 24px;
+  background: #fffdf9;
+  color: #30271f;
+  box-shadow: 0 20px 60px #30271f30;
+}
+
+.edit-dialog::backdrop {
+  background: #21191080;
+  backdrop-filter: blur(3px);
+}
+
+.dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.dialog-heading h2 {
+  margin: 5px 0 0;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+}
+
+.dialog-heading .eyebrow {
+  margin: 0;
+}
+
+.close-button {
+  background: #eee7dd;
+  color: #594735;
+  font-size: 22px;
+  padding: 3px 11px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 21px;
+}
+
+@media (max-width: 480px) {
+  .edit-dialog {
+    padding: 20px;
+  }
+
+  .dialog-actions button {
+    flex: 1;
+  }
+}
+.status-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-active {
+  color: #47734b;
+  background: #e5f0e3;
+}
+
+.status-inactive {
+  color: #77716a;
+  background: #eeeae4;
+}
+
+.toggle-button {
+  min-width: 105px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.deactivate-button {
+  background: #f5e9e4;
+  color: #a25342;
+}
+
+.activate-button {
+  background: #e5f0e3;
+  color: #47734b;
+}
+
+/* PENYESUAIAN DAFTAR KATEGORI */
+.category-item {
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e5ded6;
+  border-radius: 10px;
+  background: #fffdfb;
+}
+
+.category-info {
+  gap: 12px;
+}
+
+.actions {
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .category-item {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+}
+
+/* PERBAIKAN JARAK NAMA DAN STATUS */
+#categoryList .category-item .category-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px !important;
+}
+
+/* PERBAIKAN JARAK TOMBOL */
+#categoryList .category-item .actions {
+  display: flex;
+  align-items: center;
+  gap: 14px !important;
+}
+
+#categoryList .category-item .actions .icon-button {
+  margin-right: 2px;
+}
+
+#categoryList .category-item {
+  justify-content: flex-start;
+}
+
+#categoryList .category-info {
+  flex: 1;
+  gap: 12px !important;
+}
+
+#categoryList .category-info .status-badge {
+  margin-top: 4px;
+}
+
+#categoryList .category-item .actions {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+#categoryList .category-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: center;
+}
+
+#categoryList .category-info {
+  min-width: 0;
+  gap: 14px !important;
+}
+
+#categoryList .actions {
+  display: flex;
+  gap: 12px !important;
+  margin-left: 0;
+}
+
+@media (max-width: 480px) {
+  #categoryList .category-item {
+    column-gap: 18px;
+  }
+}
+
+/* PISAHKAN INFORMASI DAN TOMBOL KATEGORI */
+#categoryList .category-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+}
+
+#categoryList .category-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+}
+
+#categoryList .actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}

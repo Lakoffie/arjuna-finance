@@ -1,0 +1,211 @@
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eee8dc;
+      color: #30271f;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .page {
+      max-width: 700px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow {
+      color: #9b7950;
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    h1, h2 {
+      font-family: "Playfair Display", serif;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin: 8px 0;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 20px;
+    }
+
+    .subtitle, .empty {
+      color: #897e70;
+      font-size: 13px;
+    }
+
+    header a {
+      color: #493625;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .panel {
+      background: #fffdf9;
+      border: 1px solid #e2d8ca;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin: 15px 0 7px;
+      color: #695847;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d8cbbb;
+      border-radius: 8px;
+      background: white;
+      color: #30271f;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      background: #493625;
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    #addItem {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      font-size: 13px;
+    }
+
+    .price strong {
+      color: #8b6237;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #eee7dc;
+      font-size: 12px;
+    }
+
+    .item small {
+      display: block;
+      margin-top: 5px;
+      color: #897e70;
+    }
+
+    .item > div:last-child {
+      text-align: right;
+    }
+
+    .remove {
+      display: block;
+      margin-top: 7px;
+      padding: 5px 8px;
+      background: #eee8dc;
+      color: #79583c;
+      font-size: 10px;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      font-size: 14px;
+    }
+
+    .total strong {
+      font-size: 20px;
+      color: #8b6237;
+    }
+
+    .primary {
+      width: 100%;
+      background: #8b6237;
+    }
+
+    #message {
+      font-size: 12px;
+      color: #79583c;
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #aa9b88;
+    }
+
+    .variant-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .variant-actions button {
+      flex: 1;
+    }
+
+    #variantForm > div:last-child {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    #variantForm > div:last-child button {
+      flex: 1;
+    }
+
+    #saveOrder {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    #save {
+      margin-top: 10px;
+    }
+

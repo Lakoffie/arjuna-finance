@@ -1,0 +1,160 @@
+---
+import "../styles/pages/transaksi.css";
+---
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#29231d" />
+  <title>Buat Struk | Arjuna Finance</title>
+</head>
+
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <p class="eyebrow">ARJUNA COFFEE</p>
+        <h1>Buat Struk</h1>
+        <p class="subtitle">Buat pesanan dan struk pembayaran pelanggan</p>
+      </div>
+      <a href="/dashboard">Dashboard</a>
+    </header>
+
+    <section class="panel">
+
+      <h2>Informasi Transaksi</h2>
+
+<label for="customerName">Nama pelanggan</label>
+<input
+  type="text"
+  id="customerName"
+  placeholder="Masukkan nama pelanggan"
+/>
+      <label for="paymentMethod">Metode pembayaran</label>
+      <select id="paymentMethod">
+        <option value="cash">Tunai</option>
+        <option value="qris">QRIS</option>
+        <option value="transfer">Transfer</option>
+      </select>
+
+      <label for="note">Catatan (opsional)</label>
+      <textarea id="note" placeholder="Catatan transaksi..."></textarea>
+    </section>
+
+<section class="panel">
+  <h2>Cari Pesanan Pelanggan</h2>
+
+  <label for="searchOrder">Nama pelanggan</label>
+  <input
+    type="text"
+    id="searchOrder"
+    placeholder="Cari nama pelanggan..."
+  />
+
+  <div id="orderResults">
+    <p class="empty">Ketik nama pelanggan untuk mencari pesanan.</p>
+  </div>
+</section>
+
+    <section class="panel">
+      <h2>Tambah Produk</h2>
+      <label for="category">Kategori</label>
+      <select id="category">
+        <option value="">Memuat kategori...</option>
+      </select>
+
+      <label for="product">Produk</label>
+      <select id="product" disabled>
+        <option value="">Pilih produk</option>
+      </select>
+
+      <label for="variant">Varian</label>
+      <select id="variant" disabled>
+        <option value="">Pilih varian</option>
+      </select>
+
+        <div class="variant-actions">
+          <button type="button" id="addVariant">
+            + Tambah Varian
+          </button>
+          <button type="button" id="editVariant" disabled>
+            Edit Varian
+          </button>
+        </div>
+
+      <div class="price">
+        <span>Harga satuan</span>
+        <strong id="price">Rp0</strong>
+      </div>
+
+      <label for="quantity">Jumlah</label>
+      <input id="quantity" type="number" min="1" value="1" />
+
+      <button id="addItem" disabled>Tambah ke Transaksi</button>
+    </section>
+
+    <section class="panel">
+      <h2>Daftar Belanja</h2>
+
+      <div id="items">
+        <p class="empty">Belum ada produk ditambahkan.</p>
+      </div>
+
+      <div class="total">
+        <span>Total Transaksi</span>
+        <strong id="total">Rp0</strong>
+      </div>
+
+      <button id="save" class="primary" disabled>
+        Simpan Transaksi
+      </button>
+<button id="saveOrder" disabled>
+  Simpan Pesanan
+</button>
+
+      <p id="message"></p>
+    </section>
+<dialog id="variantDialog">
+  <form id="variantForm">
+    <h2 id="variantDialogTitle">Tambah Menu / Varian</h2>
+
+    <label for="variantCategory">Kategori</label>
+    <select id="variantCategory" required>
+      <option value="">Pilih kategori</option>
+    </select>
+
+    <label for="variantProduct">Produk</label>
+    <select id="variantProduct" required>
+      <option value="">Pilih produk</option>
+    </select>
+
+    <label>
+      <input type="checkbox" id="newProductToggle" />
+      Buat produk baru
+    </label>
+
+    <div id="newProductFields" hidden>
+      <label for="newProductName">Nama Produk Baru</label>
+      <input id="newProductName" type="text" maxlength="60" />
+    </div>
+
+    <label for="variantNameInput">Nama Varian</label>
+    <input id="variantNameInput" type="text" maxlength="60" placeholder="Contoh: 14 Oz" required />
+
+    <label for="variantPriceInput">Harga Jual (Rp)</label>
+    <input id="variantPriceInput" type="number" min="0" step="500" placeholder="Contoh: 12000" required />
+
+    <div>
+      <button type="button" id="cancelVariant">Batal</button>
+      <button type="submit" id="saveVariant">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+    <footer>ARJUNA COFFEE · FINANCE SYSTEM</footer>
+  </main>
+<script src="../scripts/transaksi.js"></script>
+</body>
+</html>

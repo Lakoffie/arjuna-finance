@@ -1,0 +1,177 @@
+  .page-container {
+    width: min(100% - 32px, 760px);
+    margin: 40px auto;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .page-header h1 {
+    margin: 4px 0;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #9a704c;
+  }
+
+  .back-link {
+    color: #795333;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .form-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.06);
+  }
+
+  .form-card h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  #expenseForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #expenseForm label {
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  #expenseForm input,
+  #expenseForm select,
+  #expenseForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+  }
+
+  #saveExpenseButton {
+    margin-top: 14px;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    background: #795333;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #saveExpenseButton:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+.expense-form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#saveExpenseButton,
+#cancelExpenseEdit {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#saveExpenseButton {
+  background: #795333;
+  color: #fff;
+}
+
+#cancelExpenseEdit {
+  background: #e8e0d7;
+  color: #5b4634;
+}
+
+#cancelExpenseEdit[hidden] {
+  display: none;
+}
+
+.edit-expense-button {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 7px;
+  background: #795333;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+  #expenseMessage {
+    margin-bottom: 0;
+    font-size: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .page-container {
+      margin-top: 24px;
+    }
+
+    .form-card {
+      padding: 18px;
+    }
+  }
+
+.expense-history {
+  margin-top: 24px;
+}
+
+/* Pemisah setiap riwayat pengeluaran */
+#expenseHistory {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#expenseHistory .income-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #e5ded6;
+  border-radius: 10px;
+  background: #fffdfb;
+}
+
+#expenseHistory .income-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#expenseHistory .income-item small {
+  color: #75695f;
+}
+
+#expenseHistory .income-amount {
+  color: #795333;
+}
+
+@media (max-width: 480px) {
+  #expenseHistory .income-item {
+    align-items: flex-start;
+  }
+}

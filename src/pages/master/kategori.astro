@@ -1,0 +1,96 @@
+---
+import "../../styles/pages/kategori.css";
+import { auth } from "../../lib/firebase";
+import {
+  onAuthStateChanged
+} from "firebase/auth";
+import {
+  getCategories,
+  addCategory,
+  updateCategory
+} from "../../lib/master";
+---
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Kategori | Arjuna Finance</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" />
+</head>
+
+<body>
+  <main class="container">
+    <a href="/dashboard" class="back">← Kembali ke Dashboard</a>
+
+    <header>
+      <p class="eyebrow">ARJUNA FINANCE</p>
+      <h1>Manajemen Kategori</h1>
+      <p class="subtitle">
+        Atur kelompok menu dan produk Arjuna Coffee.
+      </p>
+    </header>
+
+    <section class="panel">
+      <h2>Tambah Kategori</h2>
+
+      <form id="categoryForm">
+        <label for="categoryName">Nama kategori</label>
+        <div class="form-row">
+          <input
+            id="categoryName"
+            type="text"
+            placeholder="Contoh: Traditional Coffee"
+            required
+            maxlength="60"
+          />
+          <button type="submit" id="addButton">Tambah</button>
+        </div>
+      </form>
+
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <h2>Daftar Kategori</h2>
+        <span id="categoryCount">0 kategori</span>
+      </div>
+
+      <div id="categoryList">
+        <p class="empty">Memuat kategori...</p>
+      </div>
+    </section>
+
+<dialog id="editDialog" class="edit-dialog">
+  <form id="editForm">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow">PENGATURAN KATEGORI</p>
+        <h2>Edit Kategori</h2>
+      </div>
+      <button type="button" id="closeDialog" class="close-button">×</button>
+    </div>
+
+    <label for="editCategoryName">Nama kategori</label>
+    <input
+      id="editCategoryName"
+      type="text"
+      maxlength="60"
+      required
+    />
+
+    <div class="dialog-actions">
+      <button type="button" id="cancelEdit" class="secondary">
+        Batal
+      </button>
+      <button type="submit" id="saveEdit">
+        Simpan Perubahan
+      </button>
+    </div>
+  </form>
+</dialog>
+
+  </main>
+    <script src="../../scripts/kategori.js"></script>
+  </body>
+</html>

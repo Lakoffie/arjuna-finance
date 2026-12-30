@@ -1,0 +1,633 @@
+
+---
+---
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Varian Produk | Arjuna Finance</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" />
+</head>
+
+<body>
+  <main class="container">
+    <a id="backLink" href="/master/produk" class="back">← Kembali ke Produk</a>
+
+    <header>
+      <p class="eyebrow">ARJUNA FINANCE</p>
+      <h1 id="productTitle">Varian Produk</h1>
+      <p class="subtitle">Kelola pilihan dan harga jual produk.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Tambah Varian</h2>
+
+      <form id="variantForm">
+        <label for="variantName">Nama varian</label>
+        <input
+          id="variantName"
+          type="text"
+          placeholder="Contoh: Robusta"
+          maxlength="60"
+          required
+        />
+
+        <label for="sellingPrice">Harga jual (Rp)</label>
+        <input
+          id="sellingPrice"
+          type="number"
+          min="0"
+          step="500"
+          placeholder="Contoh: 10000"
+          required
+        />
+
+        <button type="submit" id="addButton" class="primary">
+          Tambah Varian
+        </button>
+      </form>
+
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <h2>Daftar Varian</h2>
+        <span id="variantCount">0 varian</span>
+      </div>
+
+      <div id="variantList">
+        <p class="empty">Memuat varian...</p>
+      </div>
+    </section>
+
+    <dialog id="editDialog" class="edit-dialog">
+      <form id="editForm">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">PENGATURAN VARIAN</p>
+            <h2>Edit Varian</h2>
+          </div>
+          <button type="button" id="closeDialog" class="close-button">×</button>
+        </div>
+
+        <label for="editVariantName">Nama varian</label>
+        <input id="editVariantName" type="text" maxlength="60" required />
+
+        <label for="editSellingPrice">Harga jual (Rp)</label>
+        <input
+          id="editSellingPrice"
+          type="number"
+          min="0"
+          step="500"
+          required
+        />
+
+        <div class="dialog-actions">
+          <button type="button" id="cancelEdit" class="secondary">Batal</button>
+          <button type="submit" id="saveEdit" class="primary">
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <script>
+    import { auth } from "../../lib/firebase";
+    import { onAuthStateChanged } from "firebase/auth";
+    import {
+      getProducts,
+      getVariants,
+      addVariant,
+      updateVariant
+    } from "../../lib/master";
+
+    const OWNER_UID = "xsj0nn2U00PmbjEaLjz8VaUrV2s1";
+
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("productId");
+
+    const productTitle = document.querySelector("#productTitle");
+    const variantForm = document.querySelector("#variantForm");
+    const variantName = document.querySelector("#variantName");
+    const sellingPrice = document.querySelector("#sellingPrice");
+    const variantList = document.querySelector("#variantList");
+    const variantCount = document.querySelector("#variantCount");
+    const message = document.querySelector("#message");
+    const addButton = document.querySelector("#addButton");
+
+    const editDialog = document.querySelector("#editDialog");
+    const editForm = document.querySelector("#editForm");
+    const editVariantName = document.querySelector("#editVariantName");
+    const editSellingPrice = document.querySelector("#editSellingPrice");
+
+    let product = null;
+    let variants = [];
+
+    function showMessage(text, isError = false) {
+      message.textContent = text;
+      message.style.color = isError ? "#a33b32" : "#54734e";
+    }
+
+    function formatRupiah(value) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(value || 0);
+    }
+
+    async function loadData() {
+      try {
+        const products = await getProducts();
+        product = products.find(item => item.id === productId);
+
+        if (!product) {
+          productTitle.textContent = "Produk tidak ditemukan";
+          variantList.innerHTML =
+            '<p class="empty">Produk ini tidak ditemukan atau sudah tidak tersedia.</p>';
+          variantForm.querySelectorAll("input, button").forEach(el => {
+            el.disabled = true;
+          });
+          return;
+        }
+
+        productTitle.textContent = product.name;
+        variants = await getVariants(productId);
+        renderVariants();
+      } catch (error) {
+        console.error(error);
+        variantList.innerHTML =
+          '<p class="empty">Gagal memuat varian. Periksa koneksi dan Firestore.</p>';
+      }
+    }
+
+    function renderVariants() {
+      variantCount.textContent = `${variants.length} varian`;
+
+      if (variants.length === 0) {
+        variantList.innerHTML =
+          '<p class="empty">Belum ada varian untuk produk ini.</p>';
+        return;
+      }
+
+      variantList.innerHTML = "";
+
+      variants.forEach(variant => {
+        const item = document.createElement("div");
+        item.className = "variant-item";
+
+        const info = document.createElement("div");
+        info.className = "variant-info";
+
+        const name = document.createElement("strong");
+        name.textContent = variant.name;
+
+        const price = document.createElement("span");
+        price.className = "variant-price";
+        price.textContent = formatRupiah(variant.sellingPrice);
+
+        const status = document.createElement("span");
+        status.className = variant.isActive
+          ? "status-badge status-active"
+          : "status-badge status-inactive";
+        status.textContent = variant.isActive ? "Aktif" : "Nonaktif";
+
+        info.append(name, price, status);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const editButton = document.createElement("button");
+        editButton.className = "icon-button";
+        editButton.textContent = "✎";
+        editButton.title = "Edit varian";
+
+        editButton.addEventListener("click", () => {
+          editDialog.dataset.variantId = variant.id;
+          editVariantName.value = variant.name;
+          editSellingPrice.value = variant.sellingPrice || 0;
+          editDialog.showModal();
+        });
+
+        const toggleButton = document.createElement("button");
+        toggleButton.className = variant.isActive
+          ? "toggle-button deactivate-button"
+          : "toggle-button activate-button";
+        toggleButton.textContent = variant.isActive
+          ? "Nonaktifkan"
+          : "Aktifkan";
+
+        toggleButton.addEventListener("click", async () => {
+          const nextStatus = !variant.isActive;
+
+          if (!confirm(
+            `${nextStatus ? "Aktifkan" : "Nonaktifkan"} varian "${variant.name}"?`
+          )) return;
+
+          try {
+            await updateVariant(productId, variant.id, {
+              isActive: nextStatus
+            });
+
+            showMessage("Status varian berhasil diperbarui.");
+            await loadData();
+          } catch (error) {
+            console.error(error);
+            showMessage("Gagal mengubah status varian.", true);
+          }
+        });
+
+        actions.append(editButton, toggleButton);
+        item.append(info, actions);
+        variantList.append(item);
+      });
+    }
+
+    variantForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = variantName.value.trim();
+      const price = Number(sellingPrice.value);
+
+      if (!name || sellingPrice.value === "" || !Number.isFinite(price) || price < 0) {
+        showMessage("Nama varian dan harga yang valid wajib diisi.", true);
+        return;
+      }
+
+      if (variants.some(item =>
+        item.name.toLowerCase() === name.toLowerCase()
+      )) {
+        showMessage("Varian tersebut sudah ada.", true);
+        return;
+      }
+
+      addButton.disabled = true;
+      addButton.textContent = "Menyimpan...";
+
+      try {
+        await addVariant(productId, {
+          name,
+          sellingPrice: price
+        });
+
+        variantName.value = "";
+        sellingPrice.value = "";
+
+        showMessage("Varian berhasil ditambahkan.");
+        await loadData();
+      } catch (error) {
+        console.error(error);
+        showMessage("Gagal menambahkan varian.", true);
+      } finally {
+        addButton.disabled = false;
+        addButton.textContent = "Tambah Varian";
+      }
+    });
+
+    document.querySelector("#closeDialog").addEventListener("click", () => {
+      editDialog.close();
+    });
+
+    document.querySelector("#cancelEdit").addEventListener("click", () => {
+      editDialog.close();
+    });
+
+    editForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const id = editDialog.dataset.variantId;
+      const name = editVariantName.value.trim();
+      const price = Number(editSellingPrice.value);
+      const saveButton = document.querySelector("#saveEdit");
+
+      if (!name || editSellingPrice.value === "" || !Number.isFinite(price) || price < 0) return;
+
+      if (variants.some(item =>
+        item.id !== id &&
+        item.name.toLowerCase() === name.toLowerCase()
+      )) {
+        alert("Nama varian tersebut sudah ada.");
+        return;
+      }
+
+      saveButton.disabled = true;
+      saveButton.textContent = "Menyimpan...";
+
+      try {
+        await updateVariant(productId, id, {
+          name,
+          sellingPrice: price
+        });
+
+        editDialog.close();
+        showMessage("Varian berhasil diperbarui.");
+        await loadData();
+      } catch (error) {
+        console.error(error);
+        showMessage("Gagal mengubah varian.", true);
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Simpan Perubahan";
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user || user.uid !== OWNER_UID) {
+        window.location.href = "/";
+        return;
+      }
+
+      if (!productId) {
+        productTitle.textContent = "Produk tidak dipilih";
+        variantList.innerHTML =
+          '<p class="empty">Silakan kembali ke halaman produk dan pilih produk.</p>';
+        return;
+      }
+
+      await loadData();
+    });
+  </script>
+
+  <style is:global>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eee8dc;
+      color: #30271f;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .container {
+      width: min(760px, 92%);
+      margin: auto;
+      padding: 35px 0 60px;
+    }
+
+    .back {
+      color: #76543b;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    header {
+      margin: 35px 0 28px;
+    }
+
+    .eyebrow {
+      color: #98704c;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(28px, 6vw, 38px);
+    }
+
+    .subtitle {
+      color: #796f64;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: #fffdf9;
+      border: 1px solid #e6ded1;
+      border-radius: 13px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 17px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d9cdbd;
+      border-radius: 7px;
+      background: white;
+      color: #30271f;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .primary {
+      background: #795438;
+      color: white;
+    }
+
+    #addButton {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    #message {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    .list-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-heading h2 {
+      margin-bottom: 14px;
+    }
+
+    #variantCount {
+      color: #81766a;
+      font-size: 12px;
+    }
+
+    .variant-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 17px 0;
+      border-top: 1px solid #eee7dd;
+    }
+
+    .variant-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .variant-info strong {
+      font-size: 14px;
+    }
+
+    .variant-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #795438;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status-active {
+      color: #47734b;
+      background: #e5f0e3;
+    }
+
+    .status-inactive {
+      color: #77716a;
+      background: #eeeae4;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      background: #eee7dd;
+      color: #594735;
+      font-size: 21px;
+    }
+
+    .toggle-button {
+      min-width: 100px;
+      padding: 10px 12px;
+      font-size: 11px;
+    }
+
+    .deactivate-button {
+      background: #f5e9e4;
+      color: #a25342;
+    }
+
+    .activate-button,
+    .secondary {
+      background: #e5f0e3;
+      color: #47734b;
+    }
+
+    .empty {
+      color: #81766a;
+      font-size: 13px;
+    }
+
+    .edit-dialog {
+      width: min(420px, 90%);
+      border: 1px solid #e6ded1;
+      border-radius: 16px;
+      padding: 24px;
+      background: #fffdf9;
+      color: #30271f;
+      box-shadow: 0 20px 60px #30271f30;
+    }
+
+    .edit-dialog::backdrop {
+      background: #21191080;
+      backdrop-filter: blur(3px);
+    }
+
+    .dialog-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .dialog-heading h2 {
+      margin: 5px 0 0;
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+    }
+
+    .dialog-heading .eyebrow {
+      margin: 0;
+    }
+
+    .close-button {
+      background: #eee7dd;
+      color: #594735;
+      font-size: 22px;
+      padding: 3px 11px;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 480px) {
+      .panel {
+        padding: 17px;
+      }
+
+      .variant-item {
+        gap: 8px;
+      }
+
+      .actions {
+        gap: 5px;
+      }
+
+      .toggle-button {
+        min-width: 90px;
+        padding: 9px 7px;
+      }
+
+      .dialog-actions button {
+        flex: 1;
+      }
+    }
+  </style>
+</body>
+</html>
+

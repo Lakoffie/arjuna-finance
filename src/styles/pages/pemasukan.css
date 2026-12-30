@@ -1,0 +1,151 @@
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 18px 50px;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .eyebrow {
+    color: #98724d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .page-header h1 {
+    margin: 6px 0;
+    color: #49301f;
+  }
+
+  .subtitle {
+    color: #786b60;
+    margin-top: 5px;
+  }
+
+  .page-header a {
+    color: #704a2b;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .form-card {
+    background: #fff;
+    border: 1px solid #e8dfd5;
+    border-radius: 14px;
+    padding: 22px;
+  }
+
+  .form-card h2 {
+    color: #49301f;
+    margin-top: 0;
+    margin-bottom: 22px;
+  }
+
+  #incomeForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #incomeForm label {
+    color: #594635;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  #incomeForm input,
+  #incomeForm select,
+  #incomeForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d9cec2;
+    border-radius: 8px;
+    background: #fff;
+    color: #33271e;
+    font: inherit;
+  }
+
+  #incomeForm button {
+    margin-top: 18px;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    background: #704a2b;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  #message {
+    margin-top: 16px;
+    font-weight: 600;
+  }
+
+.income-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e8dfd5;
+}
+
+.income-item:last-child {
+  border-bottom: none;
+}
+
+.income-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.income-item small {
+  color: #786b60;
+  font-size: 12px;
+}
+
+.income-amount {
+  color: #38734b;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .income-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.income-history {
+  margin-top: 24px;
+}
+
+.edit-income-button {
+  background: #795438;
+  color: #fff;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 14px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-income-button:active {
+  opacity: 0.8;
+}

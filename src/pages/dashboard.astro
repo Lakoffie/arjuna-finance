@@ -1,0 +1,94 @@
+---
+import "../styles/pages/dashboard.css";
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#29231d" />
+  <title>Dashboard | Arjuna Finance</title>
+</head>
+
+<body>
+  <main class="dashboard">
+    <header>
+      <div>
+        <p class="eyebrow">ARJUNA COFFEE</p>
+        <h1>Finance Dashboard</h1>
+        <p class="subtitle">Ringkasan keuangan usaha</p>
+      </div>
+      <button id="logout">Keluar</button>
+    </header>
+
+    <section class="welcome">
+      <p>Selamat datang kembali.</p>
+      <h2>Arjuna Finance</h2>
+      <span>Kelola keuangan dengan lebih teratur.</span>
+    </section>
+
+    <h3>Ringkasan Keuangan</h3>
+
+<section class="cards">
+  <article>
+    <span>Total Pemasukan Bulan Ini</span>
+    <strong id="dashboardIncome">Memuat...</strong>
+  </article>
+
+  <article>
+    <span>Total Pengeluaran Bulan Ini</span>
+    <strong id="dashboardExpense">Memuat...</strong>
+  </article>
+
+  <article class="balance">
+    <span>Selisih Bulan Ini</span>
+    <strong id="dashboardBalance">Memuat...</strong>
+  </article>
+</section>
+    <h3>Menu Keuangan</h3>
+
+    <section class="menus">
+      <a href="/pemasukan">
+        <span>↙</span>
+        <strong>Pemasukan</strong>
+        <small>Catat uang masuk</small>
+      </a>
+
+      <a href="/pengeluaran">
+        <span>↗</span>
+        <strong>Pengeluaran</strong>
+        <small>Catat uang keluar</small>
+      </a>
+
+      <a href="/laporan">
+        <span>▤</span>
+        <strong>Laporan Keuangan</strong>
+        <small>Neraca dan laba rugi</small>
+      </a>
+
+      <a href="/transaksi">
+        <span>▧</span>
+        <strong>Buat Struk</strong>
+        <small>Simulasi pembayaran</small>
+      </a>
+
+<a href="/riwayat">
+  <span>▤</span>
+  <strong>Riwayat Penjualan</strong>
+  <small>Lihat transaksi yang tersimpan</small>
+</a>
+
+
+      <a href="/master/kategori">
+        <span>▦</span>
+        <strong>Manajemen Kategori</strong>
+        <small>Kelola kategori pemasukan dan penjualan</small>
+      </a>
+      </section>
+
+    <footer>ARJUNA COFFEE · FINANCE SYSTEM</footer>
+  </main>
+
+<script src="../scripts/dashboard.js"></script>
+</body>
+</html>

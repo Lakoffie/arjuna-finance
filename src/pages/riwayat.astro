@@ -1,0 +1,73 @@
+---
+import "../styles/pages/riwayat.css";
+---
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#29231d" />
+  <title>Riwayat Penjualan | Arjuna Finance</title>
+</head>
+
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <p class="eyebrow">ARJUNA FINANCE</p>
+        <h1>Riwayat Penjualan</h1>
+        <p class="subtitle">Daftar transaksi penjualan kedai.</p>
+      </div>
+      <a href="/dashboard">Dashboard</a>
+    </header>
+
+    <section class="panel filter-panel">
+      <h2>Filter Tanggal</h2>
+
+      <div class="filter-grid">
+        <div>
+          <label for="startDate">Dari tanggal</label>
+          <input type="date" id="startDate" />
+        </div>
+
+        <div>
+          <label for="endDate">Sampai tanggal</label>
+          <input type="date" id="endDate" />
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button id="filterButton" class="primary">Terapkan Filter</button>
+        <button id="resetButton" class="secondary">Reset</button>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div class="summary-card">
+        <span>Jumlah Transaksi</span>
+        <strong id="transactionCount">0</strong>
+      </div>
+
+      <div class="summary-card">
+        <span>Total Penjualan</span>
+        <strong id="salesTotal">Rp0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <h2>Daftar Transaksi</h2>
+        <button id="reloadButton" class="secondary">↻ Muat Ulang</button>
+      </div>
+
+      <p id="message" class="message">Memuat transaksi...</p>
+      <div id="transactionList"></div>
+    </section>
+
+    <footer>ARJUNA COFFEE · FINANCE SYSTEM</footer>
+  </main>
+
+<script src="../scripts/riwayat.js"></script>
+</body>
+</html>

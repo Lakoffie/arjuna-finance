@@ -1,0 +1,85 @@
+---
+import "../styles/global.css";
+import { auth } from "../lib/firebase";
+import { onAuthStateChanged } from "firebase/auth";
+import {
+  addIncomeTransaction,
+  getIncomeTransactions,
+  updateIncomeTransaction
+} from "../lib/master";
+import "../styles/pages/pemasukan.css";
+---
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemasukan - Arjuna Coffee</title>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">KEUANGAN ARJUNA COFFEE</p>
+        <h1>Pemasukan</h1>
+        <p class="subtitle">Catat pemasukan di luar penjualan produk.</p>
+      </div>
+      <a href="/dashboard">Kembali ke Dashboard</a>
+    </header>
+
+    <section class="form-card">
+      <h2>Tambah Pemasukan</h2>
+
+      <form id="incomeForm">
+        <label for="incomeDate">Tanggal</label>
+        <input type="date" id="incomeDate" required />
+
+        <label for="incomeCategory">Jenis Pemasukan</label>
+<select id="incomeCategory" required>
+  <option value="">Pilih jenis pemasukan</option>
+  <option value="Jasa roasting">Jasa roasting</option>
+  <option value="Jasa penggilingan">Jasa penggilingan</option>
+  <option value="Pemasukan lainnya">Pemasukan lainnya</option>
+</select>
+        <label for="incomeDescription">Keterangan</label>
+        <input
+          type="text"
+          id="incomeDescription"
+          placeholder="Contoh: Roasting kopi Robusta 2 kg"
+          required
+        />
+
+        <label for="incomeAmount">Jumlah (Rp)</label>
+        <input
+          type="number"
+          id="incomeAmount"
+          min="1"
+          placeholder="Contoh: 50000"
+          required
+        />
+
+        <label for="incomeMethod">Metode Pembayaran</label>
+        <select id="incomeMethod" required>
+          <option value="cash">Tunai</option>
+          <option value="qris">QRIS</option>
+          <option value="transfer">Transfer</option>
+        </select>
+
+        <label for="incomeNote">Catatan Tambahan (opsional)</label>
+        <textarea id="incomeNote" rows="3"></textarea>
+
+        <button type="submit" id="saveIncome">Simpan Pemasukan</button>
+      </form>
+    </section>
+
+<p id="message" role="status"></p>
+
+<section class="form-card income-history">
+  <h2>Riwayat Pemasukan</h2>
+  <div id="incomeHistory">
+    Memuat riwayat pemasukan...
+  </div>
+</section>
+  </main>
+<script src="../scripts/pemasukan.js"></script>
+</body>
+</html>

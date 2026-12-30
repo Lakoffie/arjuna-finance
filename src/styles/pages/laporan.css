@@ -1,0 +1,239 @@
+* {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eee8dc;
+      color: #30271f;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .page-container {
+      max-width: 850px;
+      margin: auto;
+      padding: 30px 22px;
+    }
+
+    header a {
+      color: #795333;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .eyebrow {
+      margin-top: 30px;
+      color: #9b7950;
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    h1, h2 {
+      font-family: "Playfair Display", serif;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 8px 0;
+    }
+
+    header > p:last-child {
+      color: #897e70;
+      font-size: 13px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 25px 0 14px;
+    }
+
+    .filter-card, .history-card {
+      background: #fffdf9;
+      padding: 20px;
+      border: 1px solid #e2d8ca;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    .filter-card h2 {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin: 12px 0 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd2c3;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #795333;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .summary article {
+      padding: 17px;
+      border: 1px solid #e2d8ca;
+      border-radius: 11px;
+      background: #fffdf9;
+    }
+
+    .summary span {
+      display: block;
+      font-size: 11px;
+      color: #897e70;
+    }
+
+    .summary strong {
+      display: block;
+      margin-top: 12px;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+
+    .balance {
+      grid-column: span 2;
+      background: #e2d6c2 !important;
+    }
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  margin-bottom: 10px;
+  border: 1px solid #eee5d9;
+  border-radius: 12px;
+  background: #fffdf9;
+}
+
+.transaction-item:last-child {
+  margin-bottom: 0;
+}
+
+.transaction-item > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-item > div strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #382b20;
+  line-height: 1.4;
+}
+
+.transaction-item small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #897e70;
+  line-height: 1.4;
+}
+
+.transaction-item > strong {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.income {
+  color: #36734b;
+}
+
+.expense {
+  color: #a04436;
+}
+    #reportMessage {
+      font-size: 12px;
+      color: #897e70;
+    }
+.monthly-card {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #e2d8ca;
+  border-radius: 12px;
+  background: #fffdf9;
+}
+
+.monthly-card h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.monthly-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #eee8dc;
+}
+
+.monthly-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.monthly-item > strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 15px;
+  text-transform: capitalize;
+}
+
+.monthly-item > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.monthly-item span {
+  color: #897e70;
+  font-size: 12px;
+}
+
+.monthly-item div strong {
+  font-size: 13px;
+  text-align: right;
+}
+
+.monthly-balance {
+  margin-top: 12px !important;
+  padding-top: 10px;
+  border-top: 1px dashed #ddd2c3;
+}
+    @media (max-width: 420px) {
+      .transaction-item {
+        align-items: flex-start;
+      }
+
+      .transaction-item > strong {
+        font-size: 11px;
+      }
+    }

@@ -1,16 +1,46 @@
 ---
+import "../styles/global.css";
+import "../styles/pages/login.css";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#29231d" />
+  <title>Login | Arjuna Finance</title>
+</head>
+
+<body>
+  <main class="login-page">
+    <section class="login-card">
+      <div class="brand-icon">A</div>
+      <p class="eyebrow">ARJUNA COFFEE</p>
+      <h1>Finance</h1>
+      <p class="subtitle">Kelola keuangan dengan lebih sederhana.</p>
+
+      <form id="login-form">
+        <label>Email</label>
+        <input id="email" type="email" placeholder="Email kamu" required />
+
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Password" required />
+
+        <button type="submit" id="login-btn">Masuk</button>
+      </form>
+
+      <div class="separator"><span>atau masuk dengan</span></div>
+
+      <button id="google-btn" class="google-btn" type="button">
+        G Masuk dengan Google
+      </button>
+
+      <p id="message" role="status"></p>
+
+      <footer>ARJUNA COFFEE · FINANCE SYSTEM</footer>
+    </section>
+  </main>
+</body>
 </html>
+<script src="../scripts/login.ts"></script>

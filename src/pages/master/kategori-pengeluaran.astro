@@ -1,0 +1,352 @@
+
+---
+import "../../styles/global.css";
+---
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kategori Pengeluaran - Arjuna Coffee</title>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">KEUANGAN ARJUNA COFFEE</p>
+        <h1>Kategori Pengeluaran</h1>
+        <p class="subtitle">Kelola kelompok biaya operasional.</p>
+      </div>
+      <a href="/dashboard">Kembali ke Dashboard</a>
+    </header>
+
+    <section class="form-card">
+      <h2>Tambah Kategori</h2>
+      <form id="categoryForm">
+        <label for="categoryName">Nama Kategori</label>
+        <input
+          id="categoryName"
+          type="text"
+          placeholder="Contoh: Bahan Baku"
+          required
+        />
+        <button type="submit" id="saveButton">Tambah Kategori</button>
+      </form>
+    </section>
+
+    <section class="form-card list-card">
+      <h2>Daftar Kategori</h2>
+      <div id="categoryList">Memuat kategori...</div>
+    </section>
+
+    <p id="message" role="status"></p>
+  </main>
+</body>
+</html>
+
+<script>
+  import { auth } from "../../lib/firebase";
+  import { onAuthStateChanged } from "firebase/auth";
+  import {
+    collection,
+    addDoc,
+    getDocs,
+    updateDoc,
+    doc,
+    query,
+    orderBy,
+    serverTimestamp
+  } from "firebase/firestore";
+  import { db } from "../../lib/firebase";
+
+  const OWNER_UID = "xsj0nn2U00PmbjEaLjz8VaUrV2s1";
+
+  const form = document.getElementById("categoryForm");
+  const nameInput = document.getElementById("categoryName");
+  const list = document.getElementById("categoryList");
+  const message = document.getElementById("message");
+  const saveButton = document.getElementById("saveButton");
+
+  let authorized = false;
+  let editingId = null;
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user || user.uid !== OWNER_UID) {
+      window.location.href = "/";
+      return;
+    }
+
+    authorized = true;
+    await loadCategories();
+  });
+
+  async function loadCategories() {
+    try {
+      const q = query(
+        collection(db, "expenseCategories"),
+        orderBy("createdAt", "desc")
+      );
+
+      const snapshot = await getDocs(q);
+
+      if (snapshot.empty) {
+        list.innerHTML = "<p>Belum ada kategori pengeluaran.</p>";
+        return;
+      }
+
+      list.innerHTML = snapshot.docs.map((item) => {
+        const data = item.data();
+
+        return `
+          <div class="category-item">
+            <div class="category-info">
+              <strong>${escapeHTML(data.name || "-")}</strong>
+              <small>${data.active ? "Aktif" : "Nonaktif"}</small>
+            </div>
+            <div class="category-actions">
+              <button class="edit-button" data-edit="${item.id}">
+                Edit
+              </button>
+              <button
+                class="status-button"
+                data-toggle="${item.id}"
+                data-active="${data.active}"
+              >
+                ${data.active ? "Nonaktifkan" : "Aktifkan"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-edit]").forEach(button => {
+        button.addEventListener("click", () => {
+          const item = snapshot.docs.find(
+            entry => entry.id === button.dataset.edit
+          );
+
+          editingId = item.id;
+          nameInput.value = item.data().name;
+          saveButton.textContent = "Simpan Perubahan";
+          nameInput.focus();
+        });
+      });
+
+      list.querySelectorAll("[data-toggle]").forEach(button => {
+        button.addEventListener("click", async () => {
+          const id = button.dataset.toggle;
+          const active = button.dataset.active === "true";
+
+          try {
+            await updateDoc(doc(db, "expenseCategories", id), {
+              active: !active,
+              updatedAt: serverTimestamp()
+            });
+
+            message.textContent = "Status kategori berhasil diperbarui.";
+            await loadCategories();
+          } catch (error) {
+            message.textContent = "Gagal memperbarui status: " + error.message;
+          }
+        });
+      });
+    } catch (error) {
+      console.error(error);
+      list.textContent = "Gagal memuat kategori.";
+    }
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!authorized) return;
+
+    const name = nameInput.value.trim();
+
+    if (!name) return;
+
+    saveButton.disabled = true;
+
+    try {
+      if (editingId) {
+        await updateDoc(doc(db, "expenseCategories", editingId), {
+          name,
+          updatedAt: serverTimestamp()
+        });
+
+        message.textContent = "Kategori berhasil diperbarui.";
+      } else {
+        await addDoc(collection(db, "expenseCategories"), {
+          name,
+          active: true,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+
+        message.textContent = "Kategori berhasil ditambahkan.";
+      }
+
+      form.reset();
+      editingId = null;
+      saveButton.textContent = "Tambah Kategori";
+
+      await loadCategories();
+    } catch (error) {
+      console.error(error);
+      message.textContent = "Gagal menyimpan kategori: " + error.message;
+    } finally {
+      saveButton.disabled = false;
+    }
+  });
+</script>
+
+<style is:global>
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 18px 50px;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    color: #98724d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .page-header h1 {
+    color: #49301f;
+    margin: 6px 0;
+  }
+
+  .subtitle {
+    color: #786b60;
+  }
+
+  .page-header a {
+    color: #704a2b;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .form-card {
+    background: #fff;
+    border: 1px solid #e8dfd5;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+
+  .form-card h2 {
+    color: #49301f;
+    margin-top: 0;
+  }
+
+  #categoryForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #categoryForm label {
+    color: #594635;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  #categoryForm input {
+    padding: 12px;
+    border: 1px solid #d9cec2;
+    border-radius: 8px;
+    font: inherit;
+  }
+
+  #categoryForm button,
+  .category-actions button {
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #categoryForm button {
+    background: #704a2b;
+    color: white;
+    margin-top: 8px;
+  }
+
+  .category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e8dfd5;
+  }
+
+  .category-item:last-child {
+    border-bottom: 0;
+  }
+
+  .category-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .category-info strong {
+    color: #49301f;
+  }
+
+  .category-info small {
+    color: #786b60;
+  }
+
+  .category-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .edit-button {
+    background: #eee5da;
+    color: #60452e;
+  }
+
+  .status-button {
+    background: #704a2b;
+    color: white;
+  }
+
+  #message {
+    font-weight: 600;
+    color: #38734b;
+  }
+
+  @media (max-width: 480px) {
+    .category-item {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

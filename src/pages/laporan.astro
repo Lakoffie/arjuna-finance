@@ -1,0 +1,70 @@
+---
+import "../styles/global.css";
+import "../styles/pages/laporan.css";
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#29231d" />
+  <title>Laporan Keuangan | Arjuna Finance</title>
+</head>
+
+<body>
+  <main class="page-container">
+    <header>
+      <a href="/dashboard">← Dashboard</a>
+      <p class="eyebrow">ARJUNA COFFEE</p>
+      <h1>Laporan Keuangan</h1>
+      <p>Ringkasan pemasukan dan pengeluaran usaha.</p>
+    </header>
+
+    <section class="filter-card">
+      <h2>Periode Laporan</h2>
+
+      <label for="dateFrom">Dari tanggal</label>
+      <input type="date" id="dateFrom" />
+
+      <label for="dateUntil">Sampai tanggal</label>
+      <input type="date" id="dateUntil" />
+
+      <button id="filterButton">Tampilkan Laporan</button>
+      <p id="reportMessage"></p>
+    </section>
+
+    <h2>Ringkasan Keuangan</h2>
+
+    <section class="summary">
+      <article>
+        <span>Total Pemasukan</span>
+        <strong id="totalIncome">Rp0</strong>
+      </article>
+
+      <article>
+        <span>Total Pengeluaran</span>
+        <strong id="totalExpense">Rp0</strong>
+      </article>
+
+      <article class="balance">
+        <span>Selisih Pemasukan dan Pengeluaran</span>
+        <strong id="netBalance">Rp0</strong>
+      </article>
+    </section>
+<section class="monthly-card">
+  <h2>Ringkasan Bulanan</h2>
+  <div id="monthlySummary">
+    Memuat ringkasan bulanan...
+  </div>
+</section>
+
+<section class="history-card">
+  <h2>Rincian Transaksi</h2>
+  <div id="transactionHistory">
+    Memuat transaksi...
+  </div>
+</section>
+  </main>
+<script src="../scripts/laporan.js"></script>
+</body>
+</html>

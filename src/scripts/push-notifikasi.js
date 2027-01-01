@@ -69,6 +69,7 @@ export function setupPushNotifications() {
   });
 }
 
+
 export async function sendNewOrderNotification(orderId) {
   try {
     const user = auth.currentUser;
@@ -76,6 +77,8 @@ export async function sendNewOrderNotification(orderId) {
     if (!user) {
       throw new Error("Sesi login tidak ditemukan.");
     }
+
+    console.log("Memulai pengiriman notifikasi:", orderId);
 
     const idToken = await user.getIdToken();
 
@@ -88,16 +91,29 @@ export async function sendNewOrderNotification(orderId) {
       body: JSON.stringify({ orderId })
     });
 
-    const result = await response.json();
+    const responseText = await response.text();
+
+    console.log("Worker HTTP status:", response.status);
+    console.log("Worker response:", responseText);
+
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error("Respons Worker bukan JSON: " + responseText);
+    }
 
     if (!response.ok || !result.success) {
       throw new Error(result.message || "Pengiriman notifikasi gagal.");
     }
 
-    console.log("Notifikasi pesanan:", result);
+    console.log("Notifikasi pesanan berhasil:", result);
     return result;
+
   } catch (error) {
     console.error("Gagal mengirim notifikasi pesanan:", error);
+    alert("Pesanan tersimpan, tetapi notifikasi gagal: " + error.message);
     return null;
   }
 }

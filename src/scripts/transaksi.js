@@ -381,7 +381,7 @@ saveOrderButton.disabled = cart.length === 0;
             await updateOrder(selectedOrderId, orderData);
           } else {
             const newOrder = await addOrder(orderData);
-            sendNewOrderNotification(newOrder.id);
+            await sendNewOrderNotification(newOrder.id);
           }
 
           selectedOrderId = null;

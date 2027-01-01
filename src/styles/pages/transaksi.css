@@ -209,3 +209,92 @@
       margin-top: 10px;
     }
 
+
+/* MONITOR TRANSAKSI */
+.monitor {
+  margin-top: 28px;
+}
+
+.monitor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.monitor-heading h2 {
+  margin: 4px 0;
+}
+
+.monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.monitor-grid .panel {
+  min-width: 0;
+}
+
+.monitor-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2d8ca;
+}
+
+.monitor-item:last-child {
+  border-bottom: 0;
+}
+
+.monitor-item p {
+  margin: 5px 0 0;
+  color: #75685b;
+  font-size: 14px;
+}
+
+.monitor-item button {
+  width: auto;
+  flex-shrink: 0;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.monitor-paid {
+  color: #18794e;
+  background: #e7f5ec;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .monitor-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .monitor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.monitor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.monitor-actions button {
+  width: auto;
+}
+
+@media (max-width: 600px) {
+  .monitor-actions {
+    width: 100%;
+  }
+}

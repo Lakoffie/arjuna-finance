@@ -1,3 +1,5 @@
+import { setupPushNotifications } from "./push-notifikasi.js";
+import { startTransactionMonitor } from "./monitor-transaksi.js";
     import { onAuthStateChanged, signOut } from "firebase/auth";
     import { auth } from "../lib/firebase.js";
 
@@ -5,23 +7,19 @@ import {
   getCategories,
   getProducts,
   getVariants,
-  addCategory,
-  addProduct,
-  addVariant,
-  updateVariant,
   addSaleTransaction,
   finalizeOrder,
   addOrder,
   updateOrder,
-  getOrders
+  getOrders,
+  deleteOrder,
+  getTransactions
 } from "../lib/master.js";
     const OWNER_UID = "xsj0nn2U00PmbjEaLjz8VaUrV2s1";
 
     const categoryEl = document.querySelector("#category");
     const productEl = document.querySelector("#product");
     const variantEl = document.querySelector("#variant");
-    const addVariantButton = document.querySelector("#addVariant");
-    const editVariantButton = document.querySelector("#editVariant");
     const quantityEl = document.querySelector("#quantity");
     const priceEl = document.querySelector("#price");
     const itemsEl = document.querySelector("#items");
@@ -41,239 +39,9 @@ import {
 
     let selectedProduct = null;
     let selectedVariant = null;
-const variantDialog = document.querySelector("#variantDialog");
-const variantForm = document.querySelector("#variantForm");
-const variantDialogTitle = document.querySelector("#variantDialogTitle");
-const variantNameInput = document.querySelector("#variantNameInput");
-const variantPriceInput = document.querySelector("#variantPriceInput");
-const cancelVariantButton = document.querySelector("#cancelVariant");
-const variantCategoryEl = document.querySelector("#variantCategory");
-const variantProductEl = document.querySelector("#variantProduct");
-const newProductToggle = document.querySelector("#newProductToggle");
-const newProductFields = document.querySelector("#newProductFields");
-const newProductNameInput = document.querySelector("#newProductName");
 
-let editingVariantId = null;
 let searchTimeout;
 
-async function loadDialogProducts(categoryId, selectedId = "") {
-  const list = (await getProducts(categoryId))
-    .filter(item => item.isActive);
-
-  variantProductEl.innerHTML = '<option value="">Pilih produk</option>';
-
-  list.forEach(product => {
-    const option = document.createElement("option");
-    option.value = product.id;
-    option.textContent = product.name;
-    variantProductEl.appendChild(option);
-  });
-
-  variantProductEl.value = selectedId;
-}
-
-addVariantButton.addEventListener("click", async () => {
-  editingVariantId = null;
-  variantForm.reset();
-  variantDialogTitle.textContent = "Tambah Menu / Varian";
-
-  variantCategoryEl.innerHTML = '<option value="">Pilih kategori</option>';
-
-  categories.forEach(category => {
-    const option = document.createElement("option");
-    option.value = category.id;
-    option.textContent = category.name;
-    variantCategoryEl.appendChild(option);
-  });
-
-  variantCategoryEl.value = categoryEl.value || "";
-  variantProductEl.innerHTML = '<option value="">Pilih produk</option>';
-  variantProductEl.disabled = false;
-
-  newProductToggle.checked = false;
-  newProductFields.hidden = true;
-  newProductNameInput.required = false;
-
-  if (variantCategoryEl.value) {
-    await loadDialogProducts(variantCategoryEl.value);
-  }
-
-  variantDialog.showModal();
-});
-
-variantCategoryEl.addEventListener("change", async () => {
-  await loadDialogProducts(variantCategoryEl.value);
-});
-
-newProductToggle.addEventListener("change", () => {
-  newProductFields.hidden = !newProductToggle.checked;
-  newProductNameInput.required = newProductToggle.checked;
-  variantProductEl.disabled = newProductToggle.checked;
-});
-
-editVariantButton.addEventListener("click", async () => {
-  if (!selectedVariant || !selectedProduct) return;
-
-  editingVariantId = selectedVariant.id;
-  variantForm.reset();
-  variantDialogTitle.textContent = "Edit Varian";
-
-  variantCategoryEl.innerHTML = '<option value="">Pilih kategori</option>';
-
-  categories.forEach(category => {
-    const option = document.createElement("option");
-    option.value = category.id;
-    option.textContent = category.name;
-    variantCategoryEl.appendChild(option);
-  });
-
-  variantCategoryEl.value = categoryEl.value;
-  await loadDialogProducts(categoryEl.value, productEl.value);
-
-  variantProductEl.disabled = true;
-  variantNameInput.value = selectedVariant.name;
-  variantPriceInput.value = selectedVariant.sellingPrice;
-
-  variantDialog.showModal();
-});
-
-cancelVariantButton.addEventListener("click", () => {
-  variantDialog.close();
-});
-
-variantForm.addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const categoryId = variantCategoryEl.value;
-  const name = variantNameInput.value.trim();
-  const price = Number(variantPriceInput.value);
-  const creatingProduct = !editingVariantId && newProductToggle.checked;
-
-  if (!categoryId || !name || !Number.isFinite(price) || price < 0) {
-    alert("Lengkapi kategori, nama varian, dan harga dengan benar.");
-    return;
-  }
-
-  if (creatingProduct && !newProductNameInput.value.trim()) {
-    alert("Nama produk baru harus diisi.");
-    return;
-  }
-
-  let productId = variantProductEl.value;
-
-  if (!editingVariantId && !creatingProduct && !productId) {
-    alert("Pilih produk terlebih dahulu.");
-    return;
-  }
-
-  const saveVariantButton = document.querySelector("#saveVariant");
-
-  try {
-    saveVariantButton.disabled = true;
-    saveVariantButton.textContent = "Menyimpan...";
-
-    if (creatingProduct) {
-      const productRef = await addProduct({
-        categoryId,
-        name: newProductNameInput.value.trim()
-      });
-      productId = productRef.id;
-    }
-
-    if (editingVariantId) {
-      await updateVariant(productId, editingVariantId, {
-        name,
-        sellingPrice: price
-      });
-    } else {
-      const existingVariants = await getVariants(productId);
-      const duplicate = existingVariants.some(item =>
-        item.name.toLowerCase() === name.toLowerCase()
-      );
-
-      if (duplicate) {
-        alert("Nama varian tersebut sudah ada pada produk ini.");
-        return;
-      }
-
-      await addVariant(productId, {
-        name,
-        sellingPrice: price
-      });
-    }
-
-    categories = (await getCategories())
-      .filter(item => item.isActive);
-
-    categoryEl.innerHTML = '<option value="">Pilih kategori</option>';
-
-    categories.forEach(category => {
-      const option = document.createElement("option");
-      option.value = category.id;
-      option.textContent = category.name;
-      categoryEl.appendChild(option);
-    });
-
-    categoryEl.value = categoryId;
-
-    products = (await getProducts(categoryId))
-      .filter(item => item.isActive);
-
-    productEl.innerHTML = '<option value="">Pilih produk</option>';
-
-    products.forEach(product => {
-      const option = document.createElement("option");
-      option.value = product.id;
-      option.textContent = product.name;
-      productEl.appendChild(option);
-    });
-
-    productEl.value = productId;
-    productEl.disabled = false;
-    selectedProduct = products.find(item => item.id === productId);
-
-    variants = (await getVariants(productId))
-      .filter(item => item.isActive);
-
-    variantEl.innerHTML = '<option value="">Pilih varian</option>';
-
-    variants.forEach(variant => {
-      const option = document.createElement("option");
-      option.value = variant.id;
-      option.textContent = variant.name;
-      variantEl.appendChild(option);
-    });
-
-    const savedVariant = editingVariantId
-      ? variants.find(item => item.id === editingVariantId)
-      : variants.find(item => item.name === name);
-
-    variantEl.value = savedVariant?.id || "";
-    variantEl.disabled = false;
-    selectedVariant = savedVariant || null;
-
-    priceEl.textContent = rupiah(savedVariant?.sellingPrice || 0);
-    editVariantButton.disabled = !selectedVariant;
-    addButton.disabled = !selectedVariant;
-    addVariantButton.disabled = false;
-
-    variantDialog.close();
-    messageEl.textContent = creatingProduct
-      ? "Produk dan varian berhasil ditambahkan."
-      : editingVariantId
-        ? "Varian berhasil diperbarui."
-        : "Varian berhasil ditambahkan.";
-
-    editingVariantId = null;
-
-  } catch (error) {
-    console.error(error);
-    alert("Gagal menyimpan: " + error.message);
-  } finally {
-    saveVariantButton.disabled = false;
-    saveVariantButton.textContent = "Simpan";
-  }
-});
 searchOrderEl.addEventListener("input", () => {
   clearTimeout(searchTimeout);
 
@@ -347,7 +115,38 @@ searchOrderEl.addEventListener("input", () => {
     "Pesanan " + order.customerName + " berhasil dimuat. Silakan periksa atau tambahkan produk.";
 });
 
-        card.append(detail, selectButton);
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Hapus";
+        deleteButton.className = "remove";
+        deleteButton.style.background = "#b42318";
+        deleteButton.addEventListener("click", async () => {
+          if (!confirm("Hapus pesanan " + order.customerName + "?")) return;
+
+          deleteButton.disabled = true;
+          deleteButton.textContent = "Menghapus...";
+
+          try {
+            await deleteOrder(order.id);
+
+            if (selectedOrderId === order.id) {
+              selectedOrderId = null;
+              cart = [];
+              document.querySelector("#customerName").value = "";
+              document.querySelector("#note").value = "";
+              renderCart();
+            }
+
+            messageEl.textContent = "Pesanan berhasil dihapus.";
+            window.dispatchEvent(new Event("arjuna:transaction-updated"));
+            searchOrderEl.dispatchEvent(new Event("input"));
+          } catch (error) {
+            messageEl.textContent = "Gagal menghapus pesanan: " + error.message;
+            deleteButton.disabled = false;
+            deleteButton.textContent = "Hapus";
+          }
+        });
+
+        card.append(detail, selectButton, deleteButton);
         orderResultsEl.appendChild(card);
       });
 
@@ -386,6 +185,8 @@ searchOrderEl.addEventListener("input", () => {
           option.textContent = category.name;
           categoryEl.appendChild(option);
         });
+        startTransactionMonitor();
+        setupPushNotifications();
       } catch (error) {
         messageEl.textContent = "Gagal memuat kategori: " + error.message;
       }
@@ -426,7 +227,6 @@ searchOrderEl.addEventListener("input", () => {
       variantEl.innerHTML = '<option value="">Memuat varian...</option>';
       variantEl.disabled = true;
       addButton.disabled = true;
-        editVariantButton.disabled = true;
       selectedProduct = null;
       selectedVariant = null;
       priceEl.textContent = rupiah(0);
@@ -462,11 +262,9 @@ searchOrderEl.addEventListener("input", () => {
         if (!selectedVariant) {
           priceEl.textContent = rupiah(0);
           addButton.disabled = true;
-          editVariantButton.disabled = true;
           return;
         }
 
-        editVariantButton.disabled = false;
 
       priceEl.textContent = rupiah(selectedVariant.sellingPrice);
       addButton.disabled = false;
@@ -592,6 +390,7 @@ saveOrderButton.disabled = cart.length === 0;
           messageEl.textContent = isUpdating
             ? "Pesanan berhasil diperbarui."
             : "Pesanan berhasil disimpan.";
+          window.dispatchEvent(new Event("arjuna:transaction-updated"));
 
           document.querySelector("#note").value = "";
           document.querySelector("#customerName").value = "";
@@ -651,6 +450,7 @@ saveOrderButton.disabled = cart.length === 0;
         messageEl.textContent = wasOrder
           ? "Pesanan berhasil diselesaikan dan transaksi tercatat."
           : "Transaksi berhasil disimpan.";
+        window.dispatchEvent(new Event("arjuna:transaction-updated"));
 
         document.querySelector("#customerName").value = "";
         document.querySelector("#note").value = "";

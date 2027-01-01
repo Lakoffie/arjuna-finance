@@ -2,6 +2,9 @@ import { getMessaging, getToken, isSupported } from "firebase/messaging";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { app, auth, db } from "../lib/firebase.js";
 
+const PUSH_WORKER_URL =
+  "https://arjuna-finance-push.okecakgur.workers.dev";
+
 export function setupPushNotifications() {
   const button = document.querySelector("#pushToggle");
 
@@ -64,4 +67,37 @@ export function setupPushNotifications() {
       button.disabled = false;
     }
   });
+}
+
+export async function sendNewOrderNotification(orderId) {
+  try {
+    const user = auth.currentUser;
+
+    if (!user) {
+      throw new Error("Sesi login tidak ditemukan.");
+    }
+
+    const idToken = await user.getIdToken();
+
+    const response = await fetch(PUSH_WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${idToken}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ orderId })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Pengiriman notifikasi gagal.");
+    }
+
+    console.log("Notifikasi pesanan:", result);
+    return result;
+  } catch (error) {
+    console.error("Gagal mengirim notifikasi pesanan:", error);
+    return null;
+  }
 }

@@ -1,4 +1,4 @@
-import { setupPushNotifications } from "./push-notifikasi.js";
+import { setupPushNotifications, sendNewOrderNotification } from "./push-notifikasi.js";
 import { startTransactionMonitor } from "./monitor-transaksi.js";
     import { onAuthStateChanged, signOut } from "firebase/auth";
     import { auth } from "../lib/firebase.js";
@@ -380,7 +380,8 @@ saveOrderButton.disabled = cart.length === 0;
           if (isUpdating) {
             await updateOrder(selectedOrderId, orderData);
           } else {
-            await addOrder(orderData);
+            const newOrder = await addOrder(orderData);
+            sendNewOrderNotification(newOrder.id);
           }
 
           selectedOrderId = null;

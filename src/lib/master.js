@@ -520,3 +520,26 @@ export async function finalizeOrder(orderId, {
 
   return transactionRef;
 }
+
+// HAPUS PESANAN SEMENTARA
+export async function deleteOrder(orderId) {
+  if (!orderId) {
+    throw new Error("ID pesanan tidak ditemukan.");
+  }
+
+  const orderRef = doc(db, "orders", orderId);
+
+  await runTransaction(db, async (transaction) => {
+    const orderSnap = await transaction.get(orderRef);
+
+    if (!orderSnap.exists()) {
+      throw new Error("Pesanan tidak ditemukan.");
+    }
+
+    if (orderSnap.data().status !== "pending") {
+      throw new Error("Hanya pesanan yang belum dibayar yang bisa dihapus.");
+    }
+
+    transaction.delete(orderRef);
+  });
+}
